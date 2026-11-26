@@ -1,0 +1,32 @@
+[Unit]
+Description=Viable Path Vision Biological-Inspired Classical Vision Subsystem
+Documentation=https://github.com/gabrin-grtr
+After=network.target systemd-udevd.service
+Wants=systemd-udevd.service
+
+[Service]
+Type=simple
+User=pi
+Group=dialout
+WorkingDirectory=/opt/viable-path-vision-lab
+Environment="PYTHONUNBUFFERED=1"
+ExecStart=/opt/viable-path-vision-lab/venv/bin/python src/main.py --mode prod --source 0 --baud 115200 --port /dev/ttyS0
+
+# Single-threaded real-time constraints: Pin to isolated CPU core (Core 3)
+CPUAffinity=3
+Nice=-10
+
+# Fault tolerance and lifecycle supervision
+Restart=always
+RestartSec=2
+KillSignal=SIGTERM
+TimeoutStopSec=5
+
+# Logging via systemd journal
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=cv_subsystem
+
+[Install]
+WantedBy=multi-user.target
+

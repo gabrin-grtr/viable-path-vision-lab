@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Viable Path Vision Subsystem - Documentation Hub</title>
+    <style>
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-card: #21262d;
+            --border-color: #30363d;
+            --text-primary: #f0f6fc;
+            --text-secondary: #8b949e;
+            --accent-blue: #58a6ff;
+            --accent-green: #238636;
+            --accent-purple: #bc8cff;
+            --accent-orange: #d29922;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        header h1 {
+            font-size: 32px;
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        header p.subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto 15px;
+        }
+
+        .badge-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+        }
+
+        .badge.primary { border-color: var(--accent-blue); color: var(--accent-blue); }
+        .badge.success { border-color: var(--accent-green); color: #3fb950; }
+        .badge.warning { border-color: var(--accent-orange); color: var(--accent-orange); }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-blue);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .card-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            flex-grow: 1;
+        }
+
+        .doc-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .doc-links li a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .doc-links li a:hover {
+            background-color: #2b313a;
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .doc-links li a .tag {
+            font-size: 11px;
+            color: var(--text-secondary);
+            font-family: monospace;
+        }
+
+        .doxygen-hero {
+            background: linear-gradient(135deg, #161b22 0%, #1f242c 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .doxygen-hero-content {
+            max-width: 700px;
+        }
+
+        .doxygen-hero-content h2 {
+            font-size: 22px;
+            color: var(--accent-purple);
+            margin-bottom: 8px;
+        }
+
+        .doxygen-hero-content p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .btn-doxygen {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #6e40c9;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn-doxygen:hover {
+            background-color: #8957e5;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-secondary);
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Viable Path Vision Subsystem</h1>
+            <p class="subtitle">Biologically-Inspired Classical Perception Engine for Embedded Autonomous Robotics. Zero-Copy, Deterministic 15 FPS Classical Digital Image Processing.</p>
+            <div class="badge-bar">
+                <span class="badge primary">Raspberry Pi 4 / 5</span>
+                <span class="badge success">ESP32-S3 FreeRTOS Governor</span>
+                <span class="badge">Monochrome 160&times;120 @ 15 FPS</span>
+                <span class="badge warning">No LiDAR / No Neural Networks</span>
+            </div>
+        </header>
+
+        <!-- Doxygen Code Navigation Banner -->
+        <div class="doxygen-hero">
+            <div class="doxygen-hero-content">
+                <h2>Interactive Code API Reference (Doxygen)</h2>
+                <p>Browse class inheritance hierarchies, protocol definitions, call graphs, and exhaustive Python docstrings generated directly from source code.</p>
+            </div>
+            <a href="doxygen/html/index.html" class="btn-doxygen">Open Doxygen Web API &rarr;</a>
+        </div>
+
+        <div class="grid">
+            <!-- Architecture & Design -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">&#9881;</div>
+                    <div class="card-title">Architecture &amp; Design</div>
+                </div>
+                <p>Conceptual biomimetic foundations, pipeline component breakdown, static memory layout, and real-time execution lifecycle.</p>
+                <ul class="doc-links">
+                    <li><a href="architecture/architecture_overview.md">Architecture Overview <span class="tag">Markdown</span></a></li>
+                </ul>
+            </div>
+
+            <!-- API Contracts -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">&#128225;</div>
+                    <div class="card-title">API &amp; Data Contracts</div>
+                </div>
+                <p>Deterministic 22-byte binary telemetry packet specification and referential ESP32-S3 microcontroller integration guidelines.</p>
+                <ul class="doc-links">
+                    <li><a href="api/binary_telemetry_contract.md">22-Byte Binary Contract <span class="tag">Markdown</span></a></li>
+                    <li><a href="api/module_interfaces.md">Internal Module Interfaces <span class="tag">Markdown</span></a></li>
+                </ul>
+            </div>
+
+            <!-- User Manuals & Tools -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">&#128421;</div>
+                    <div class="card-title">Tool Manuals &amp; Guides</div>
+                </div>
+                <p>Comprehensive operational manuals, command-line flags, and visual tuning workflows for testing and calibration tools.</p>
+                <ul class="doc-links">
+                    <li><a href="manuals/testing_tools_overview.md">Testing Tools Overview <span class="tag">Markdown</span></a></li>
+                    <li><a href="manuals/visual_monitor_manual.md">Viable Path Vision Monitor <span class="tag">Web (8080)</span></a></li>
+                    <li><a href="manuals/camera_calibration_manual.md">Camera Calibration Tool <span class="tag">Web (8081)</span></a></li>
+                    <li><a href="manuals/production_daemon_manual.md">Production Daemon Manual <span class="tag">Headless CLI</span></a></li>
+                </ul>
+            </div>
+
+            <!-- Hardware & Diagnostics -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">&#128295;</div>
+                    <div class="card-title">Hardware &amp; Diagnostics</div>
+                </div>
+                <p>V4L2 Linux device node topologies, hardware incidents, UVC dual-node behaviors, and troubleshooting records.</p>
+                <ul class="doc-links">
+                    <li><a href="hardware/hardware_incidents.md">Hardware Incidents Log <span class="tag">Markdown</span></a></li>
+                </ul>
+            </div>
+
+            <!-- Benchmarking & Roadmap -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">&#128200;</div>
+                    <div class="card-title">Benchmarking &amp; Roadmap</div>
+                </div>
+                <p>Future automated validation suite, quantitative performance KPIs, and multi-context video evaluation banks.</p>
+                <ul class="doc-links">
+                    <li><a href="roadmap/benchmarking_roadmap.md">Benchmarking Suite Roadmap <span class="tag">Markdown</span></a></li>
+                </ul>
+            </div>
+
+            <!-- Doxygen Generation Guide -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-icon">&#128214;</div>
+                    <div class="card-title">Doxygen Build Guide</div>
+                </div>
+                <p>Instructions for compiling and generating the interactive Doxygen HTML documentation from local development machines.</p>
+                <ul class="doc-links">
+                    <li><a href="doxygen/README.md">Doxygen Generation Guide <span class="tag">Markdown</span></a></li>
+                    <li><a href="doxygen/Doxyfile">Doxygen Configuration <span class="tag">Doxyfile</span></a></li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            Viable Path Vision Lab &copy; 2026. Classical Digital Image Processing Subsystem. All rights reserved.
+        </footer>
+    </div>
+</body>
+</html>
+

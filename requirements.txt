@@ -1,0 +1,12 @@
+# Core Mathematical & Numerical Processing (Zero-copy matrix manipulation)
+numpy>=1.24.0,<2.0.0
+
+# Computer Vision (Headless for embedded systems, without GUI/Qt overhead)
+opencv-python-headless>=4.8.0,<5.0.0
+
+# Serial Bus Communication (UART interface to ESP32-S3)
+pyserial>=3.5
+
+# Testing & Verification Framework (Development and CI)
+pytest>=7.4.0,<8.0.0
+
