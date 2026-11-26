@@ -1,6 +1,6 @@
 # Viable Path Vision Lab
 
-Python and OpenCV visual perception module for detecting traversable ground ahead of an embedded camera in real time. Provides a classical, interpretable, and low-latency alternative to heavier vision pipelines.
+Python and OpenCV visual perception module for detecting traversable ground ahead of an embedded camera in real time. Provides a lightweight, interpretable, and low-latency alternative to heavier vision pipelines.
 
 **Tags:** `computer-vision`, `opencv`, `viable-path`, `robotics`, `embedded-linux`, `adaptive-exposure`, `morphology`, `python`
 
